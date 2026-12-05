@@ -1,26 +1,38 @@
 # VolatilisOS
 
-**VolatilisOS** is an independently developed, experimental **32-bit x86 operating system** with two bootable editions: a graphical desktop (**GUI**) and a text-first command environment (**CLI**). The project began when I was 12, out of an interest in low-level programming, kernels and operating systems.
+**VolatilisOS** is an independently developed, experimental operating system. Its full graphical desktop (**GUI**) and text-first command environment (**CLI**) are separate **32-bit x86 kernels**. A separate native x86-64 kernel is under development; its ISO is currently a boot and framebuffer preview, not the desktop. The project began when I was 12, out of an interest in low-level programming, kernels and operating systems.
 
-The current **published download line** is **VolatilisOS 2.2 Beta — “Navy Horizon”**. The ISO files here were rebuilt on **24 November 2026** from source commit `549e6d45` (see [What's new in this build](#whats-new-in-the-24-november-2026-build)). Development continues separately in the source repository. **The ISO files here are prebuilt snapshots; they do not update automatically when the source code changes.**
+The current **published download line** is **VolatilisOS 2.2 Beta — “Navy Horizon”**. Download the current images from the [5 December 2026 release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798). The ISO files in the root of this repository remain the **24 November 2026 archive**. Prebuilt images do not update automatically when the source changes.
 
 | | |
 | --- | --- |
 | **Published version** | 2.2 Beta — *Navy Horizon* |
-| **ISO build date** | 24 November 2026, from source commit `549e6d454157675664eeb416975f50d8742b29f4` |
-| **Editions** | GUI, CLI, and a master ISO containing both |
-| **CPU architecture** | 32-bit x86 / i686 |
+| **Current ISO source** | Private source commit `3dcd4bf69c243cb9969828808574c6beb9f29798` (5 December 2026) |
+| **Current images** | i386 master ISO (GUI + CLI); separate experimental x86-64 BIOS ISO |
+| **CPU architecture** | Full system: i386; experimental kernel: native x86-64 |
 | **Recommended first boot** | QEMU or a legacy-BIOS virtual machine |
 | **Release readiness** | Experimental/beta; **not certified safe for installation on real-user disks** |
 | **Development source** | [VolatilisOS-source-code](https://github.com/chanatun-volatilis/VolatilisOS-source-code) (currently private) |
 
 **Current technical status:** [What works and what's unfinished](docs/CURRENT_STATUS.md) · [Architecture](docs/ARCHITECTURE.md) · [Build and test](docs/BUILD_AND_TEST.md) · [Download & installation safety](docs/RELEASE_AND_SAFETY.md)
 
-The original ISO verification below refers to source commit `549e6d45`. The development notes also describe later source work through `df2cc111`; these notes do not establish that the downloadable images contain the later changes. Physical-hardware support is still not certified.
+The release includes a `BUILD-INFO` file and SHA-256 checksums for the exact image bytes. See the [5 December release notes](docs/RELEASE_2026-12-05.md) for local test results and limits. The historical notes and screenshots below are not evidence of a feature in a particular download. Physical-hardware installation is still not certified.
 
 ## Download — 2.2 Beta “Navy Horizon”
 
-These files are present in this public repository. Choose the edition you want:
+The current images are GitHub Release assets, built from source commit `3dcd4bf69c243cb9969828808574c6beb9f29798`:
+
+| Download | What it boots |
+| --- | --- |
+| [VolatilisOS-i386.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798/VolatilisOS-i386.iso) | Full GUI and CLI editions, selected in the master boot menu |
+| [VolatilisOS-x86_64-experimental.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798/VolatilisOS-x86_64-experimental.iso) | Native 64-bit BIOS boot, framebuffer preview and ELF64 probes; no desktop or installer |
+| [SHA256SUMS](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798/SHA256SUMS) · [BUILD-INFO](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798/BUILD-INFO) | Verify downloaded bytes and inspect their source commit |
+
+Run `sha256sum -c SHA256SUMS` on Linux, or `shasum -a 256 -c SHA256SUMS` on macOS, in the directory containing both images. A checksum detects unexpected changes relative to the release; it is not a signature.
+
+### Archived 24 November images
+
+These older files are still tracked in the repository and come from source commit `549e6d454157675664eeb416975f50d8742b29f4`:
 
 | Download | Description | Approximate size |
 | --- | --- | --- |
@@ -28,7 +40,7 @@ These files are present in this public repository. Choose the edition you want:
 | [`volatilis-cli.iso`](volatilis-cli.iso) | Standalone text-first edition | 14 MB |
 | [`volatilis-master.iso.zip`](volatilis-master.iso.zip) | Both editions with graphical and command-line installation choices; **unzip before booting** | 76 MB ZIP, about 146 MB uncompressed |
 
-**SHA-256 checksums** (calculated for the 24 November 2026 build):
+**Archived SHA-256 checksums** (24 November 2026):
 
 ```text
 e9fa4c3a9adf76bc0c8fdfdc0edc54034991fc9731e93c4e8a8ba265b3bc5f02  volatilis-gui.iso
@@ -43,7 +55,7 @@ To calculate a downloaded file's checksum, use `sha256sum <filename>` on Linux o
 
 ## What's new in the 24 November 2026 build
 
-This verified rebuild of the 2.2 Beta ISOs brings in the newest work from the source repository:
+The archived 24 November rebuild included:
 
 - **Command-line installation mode.** The boot menu now offers graphical or keyboard-only installation. The text installer can also be opened with `vos-install --cli`; guided and advanced flows reuse the same checked installer backend, target protection, write fences and installed-system verification. See [CLI installer](docs/CLI_INSTALLER.md).
 - **Installed-boot pointer recovery.** The kernel re-synchronizes the PS/2/Synaptics path after firmware USB ownership is released and native EHCI/xHCI initialization completes. This addresses laptops where an external USB mouse left the trackpad out of phase, and where both pointers appeared dead after installation.
@@ -57,20 +69,18 @@ This verified rebuild of the 2.2 Beta ISOs brings in the newest work from the so
 - **New "3D buttons" setting.** An optional setting gives buttons a keyboard-key look with a short press animation. It is off by default.
 - **Read-only `.iso` support.** VolatilisOS can now open ISO 9660 disc images (`.iso` files) and browse the files inside them. This is **read-only**: you can look at and copy files out, but not change the image.
 
-The uploaded images passed package, dual-kernel, smoke, ISO-menu and installed-disk QEMU verification. They remain experimental: please begin in a virtual machine, as described below.
+The archived 24 November images passed package, dual-kernel, smoke, ISO-menu and installed-disk QEMU verification. All images remain experimental: please begin in a virtual machine, as described below.
 
 ## Run it safely
 
 The simplest test is an **isolated QEMU virtual machine**:
 
 ```sh
-# In the directory containing the downloaded images:
-qemu-system-i386 -m 1024 -cdrom volatilis-gui.iso -boot d
-qemu-system-i386 -m 512  -cdrom volatilis-cli.iso -boot d
+# Current i386 release: choose GUI or CLI in the boot menu.
+qemu-system-i386 -m 1024 -cdrom VolatilisOS-i386.iso -boot d
 
-# Master edition selection menu:
-unzip volatilis-master.iso.zip
-qemu-system-i386 -m 1024 -cdrom volatilis.iso -boot d
+# Experimental native x86-64 kernel preview (no desktop or installer).
+qemu-system-x86_64 -m 256 -cdrom VolatilisOS-x86_64-experimental.iso -boot d
 ```
 
 The commands above do not attach a host hard drive. In VirtualBox, start with an “Other / Unknown” 32-bit guest, **BIOS firmware**, one CPU, and 1 GB RAM. If you want to explore the installer, use a **new disposable virtual disk**, never a drive holding important data. Please read [installation and release-safety guidance](docs/RELEASE_AND_SAFETY.md) first.
@@ -109,15 +119,17 @@ exec doomgeneric.elf -iwad /share/freedoom2.wad -nosound
 See [Third-party software](docs/THIRD_PARTY_SOFTWARE.md) for the packaging,
 test evidence and limitations.
 
-## Later development updates (not yet a new ISO publication)
+## Source development since the archived root ISOs
 
-The source has progressed beyond the published build: experimental VOSCast
+The source progressed beyond the 24 November root images: experimental VOSCast
 view-only browser streaming on isolated test networks, improved device and
 pointer diagnostics, desktop/menu rendering changes, and Linux ISO bootstrap
 improvements. The apt-based setup uses the pinned i686-elf toolchain and
 explicit C++11 host compilation for GCC 14.2.0's libcody. See
-[Build and test](docs/BUILD_AND_TEST.md) for the updated instructions.
-Automatic VM window resizing is not claimed as implemented.
+[Build and test](docs/BUILD_AND_TEST.md) for updated instructions. The current
+release is built from a later source commit; individual features in this
+historical section need their own runtime checks. Automatic VM window resizing
+is not claimed as implemented.
 
 ## Screenshots
 

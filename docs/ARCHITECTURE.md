@@ -1,10 +1,12 @@
 # VolatilisOS architecture overview
 
-This is a short, public-facing tour of the current source layout, reviewed against `VolatilisOS-source-code` `main` at `549e6d454157675664eeb416975f50d8742b29f4` (24 November 2026). Source access may be restricted. Paths refer to the **source repository**, not the prebuilt-binary repository you are reading.
+This is a short, public-facing tour of the source layout at `VolatilisOS-source-code` commit `3dcd4bf69c243cb9969828808574c6beb9f29798` (5 December 2026). Source access may be restricted. Paths refer to the **source repository**, not the prebuilt-binary repository you are reading.
 
 ## Two editions, two kernels
 
 VolatilisOS builds separate **GUI** and **CLI** i686/ELF32 kernels. They share selected implementation code, a versioned user ABI and common subsystems, but have different entrypoints, private adapters and boot initialization. They are two boot personalities, **not** one kernel toggling the desktop on and off.
+
+The source also builds a **separate experimental native x86-64 kernel** in `kernel/arch/x86_64/`. It has its own BIOS ISO, early memory and interrupt paths, ring-3 ELF64 probes, draft syscalls and a small staged SDK. It does **not** yet run the GUI/CLI desktop editions, a general installed system or Linux applications. The `make` default on source `main` selects this x86-64 kernel; `make ARCH=i386 ...` selects the full GUI/CLI system.
 
 ```text
 boot/ (BIOS, GRUB/Multiboot, UEFI experiments)
