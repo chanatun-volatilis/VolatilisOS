@@ -1,19 +1,21 @@
 # VolatilisOS development status
 
-**Status snapshot:** 24 November 2026
+**Status snapshot:** 5 December 2026
 **Release line:** VolatilisOS **2.2 Beta — “Navy Horizon”**
-**Source reference:** `chanatun-volatilis/VolatilisOS-source-code` `main` at `549e6d454157675664eeb416975f50d8742b29f4`
-**Scope:** Fresh source build plus host and QEMU verification for the uploaded images; **not** physical-hardware certification.
+**Current ISO source reference:** `chanatun-volatilis/VolatilisOS-source-code` `main` at `3dcd4bf69c243cb9969828808574c6beb9f29798`
+**Scope:** Full i386 editions plus an experimental native x86-64 kernel image; **not** physical-hardware certification.
 
-> **Published ISOs:** the GUI, CLI and master ISOs in this repository were rebuilt on 24 November 2026 from source commit `549e6d454157675664eeb416975f50d8742b29f4`. The exact master image booted its GUI, CLI and command-line installer menu entries in QEMU; both standalone editions also passed framebuffer smoke checks.
+> **Current downloads:** the [5 December release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798) contains a full i386 master ISO and a separate experimental x86-64 BIOS ISO, with checksums and source provenance. See its [local verification record](RELEASE_2026-12-05.md). The three ISO files tracked in the repository root are older 24 November builds from `549e6d45`.
 
-> **Important distinction:** This public repository distributes prebuilt ISO files and screenshots. The separately maintained source repository is currently private. Its development status can move ahead of the prebuilt ISOs here. A capability described below is **not automatically guaranteed** to be present in the binary downloads; rebuild or verify the particular artifact to establish that.
+> **Important distinction:** This public repository distributes prebuilt ISO files and screenshots. The separately maintained source repository is currently private. Its development status can move ahead of the prebuilt ISOs here. A capability described below is **not automatically guaranteed** to work on physical hardware; verify the particular artifact and machine.
 
-## What exists today
+## Full i386 system
+
+The table below describes the established GUI/CLI system. The current i386 ISO is a later build than the 24 November archive; the table does not imply that every feature has been tested on every machine.
 
 | Area | Source-tree status | Caveat |
 | --- | --- | --- |
-| Core architecture | Two independently bootable 32-bit x86 GUI/CLI kernels; core mechanisms, services, userspace, versioned syscall ABI | One CPU is used; this is not x86_64 or an SMP kernel. Services are still privileged/ring 0, **not** a microkernel |
+| Core architecture | Two independently bootable 32-bit x86 GUI/CLI kernels; core mechanisms, services, userspace, versioned syscall ABI | One CPU is used; these editions are not x86-64 or SMP kernels. Services are still privileged/ring 0, **not** a microkernel |
 | Desktop | Native GUI, window management, compositing, Settings, Files, Terminal, Text Editor, many built-in utilities | Feature coverage varies by boot edition and graphics device |
 | CLI | Text-first shell, commands, storage and recovery tooling | Different kernel from the GUI edition; not merely a launch option within one shared kernel |
 | Storage | VFS, VLFS2, FAT16/FAT32 read/write, partition discovery and block-device layer | VLFS2 newly installed volumes may lack a journal until enabled; use throwaway disks for testing |
@@ -27,13 +29,20 @@
 | Applications | Built-in editor/system tools; package-supported NetSurf browser; DoomGeneric/Freedoom and other ports | Port packaging, device support and runtime completeness vary; Doom audio and saves remain open |
 | Appearance | MOD7 default plus Vista, Modern VOS, Native and Android icon themes; shared desktop/application/file icon routing | Vista and MOD7 derive from user-supplied Windows artwork with no supplied open licence; see the release notice |
 | Development tooling | VScript compiler/interpreter, C/C++ components, native SDK, VPK packages, third-party port recipes; Linux/macOS Make builds and a Windows WSL 2 bridge | Not full compatibility with desktop Linux apps or their dependencies; native MSVC builds are unsupported |
-| Testing | Host core/package/icon/render checks; QEMU smoke, ISO-menu, installed-input and eight-scenario installed-disk verification run for this upload | QEMU evidence is not physical-hardware certification |
+| Testing | Host core/package/icon/render checks; QEMU smoke, ISO-menu, installed-input and eight-scenario installed-disk verification in the 24 November archive | The current images have separate local checks in the 5 December release notes; QEMU evidence is not physical-hardware certification |
 
-## Later development notes
+## Native x86-64 integration
 
-Source main at `df2cc1110983fc69296b5ceb2afd68665d92dcdd` is ahead of
-the published ISO baseline. This update describes source changes, not newly
-built or revalidated public images.
+The separate experimental ISO boots a genuine x86-64 kernel in long mode through BIOS GRUB. It has early memory management, interrupt and timer paths, bounded task scheduling, ring-3 ELF64 execution probes, a draft syscall ABI, boot-module file reads, a small freestanding C library and a draft C++ constructor startup path. The default ISO entry draws a framebuffer preview; other entries run ELF64 probes. These are tested milestones, **not** parity with the i386 desktop.
+
+The x86-64 image has no full graphical desktop, general VFS or disk-backed application loading, native installer, package manager, general C/C++ runtime, UEFI boot or Firefox support. The i386 desktop and applications cannot be relabeled or directly copied into the 64-bit kernel. See the source's `docs/architecture/x86_64/MIGRATION_STATUS.md` for the detailed migration ledger.
+
+## Development since the 24 November archive
+
+Source commit `df2cc1110983fc69296b5ceb2afd68665d92dcdd` was an intermediate
+milestone ahead of the archived 24 November images and before the current
+`3dcd4bf6` release source. The table below records that milestone's scope;
+individual features still require their own runtime verification.
 
 | Area | Later source development | Limits |
 | --- | --- | --- |
@@ -53,7 +62,7 @@ The source release gate reports one of:
 - **PRERELEASE (VM ONLY):** required checks pass but physical hardware certification is missing or gated hardware issues remain;
 - **RELEASE CANDIDATE:** required checks and real-machine preflight evidence exist, with no remaining hardware-gated defects.
 
-For this upload, the required core, package, dual-kernel and smoke targets passed; ISO verification passed four scenarios, and installed-disk verification passed eight scenarios including persistence, GPT-neighbour preservation, repair, backup-kernel boot and non-target disk protection. A formal physical-hardware release-candidate claim is still not made.
+For the archived 24 November upload, the required core, package, dual-kernel and smoke targets passed; ISO verification passed four scenarios, and installed-disk verification passed eight scenarios including persistence, GPT-neighbour preservation, repair, backup-kernel boot and non-target disk protection. A formal physical-hardware release-candidate claim is still not made for any image here.
 
 ## Important known limitations from the source release ledger
 
