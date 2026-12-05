@@ -2,22 +2,18 @@
 
 This public repository contains **prebuilt images and screenshots**, not the authoritative current kernel source. The build commands on this page apply to the separate [VolatilisOS source repository](https://github.com/chanatun-volatilis/VolatilisOS-source-code), which is currently private; a GitHub 404 or failed clone may simply mean you do not have access.
 
-**Published source baseline:** `549e6d454157675664eeb416975f50d8742b29f4` (24 November 2026). Recheck build targets if working from a later commit.
+**Current ISO source baseline:** `3dcd4bf69c243cb9969828808574c6beb9f29798` (5 December 2026); see its [local build and test record](RELEASE_2026-12-05.md). The ISO files tracked at the repository root are an older 24 November snapshot from `549e6d45`. Recheck build targets if working from another commit.
 
 ## Quick start without source access
 
 Download the images from [README.md](../README.md) and boot them in a VM. For example:
 
 ```sh
-qemu-system-i386 -m 1024 -cdrom volatilis-gui.iso -boot d
-qemu-system-i386 -m 512  -cdrom volatilis-cli.iso -boot d
-
-# Or unpack the master ISO ZIP and choose an edition in GRUB:
-unzip volatilis-master.iso.zip
-qemu-system-i386 -m 1024 -cdrom volatilis.iso -boot d
+qemu-system-i386 -m 1024 -cdrom VolatilisOS-i386.iso -boot d
+qemu-system-x86_64 -m 256 -cdrom VolatilisOS-x86_64-experimental.iso -boot d
 ```
 
-These examples start an optical-image guest with no host physical disk attached. QEMU must already be installed; commands assume they are run from the directory containing the downloaded images.
+Download the current images from the [5 December release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798). These examples start an optical-image guest with no host physical disk attached. The i386 image has the full GUI/CLI selection; x86-64 is a native kernel preview without a desktop. QEMU must already be installed; commands assume they are run from the directory containing the downloaded images.
 
 For installed-disk experiments, create a **new disposable QEMU image** and explicitly confirm the target inside the guest; never attach a host disk or a valuable disk image. See [Release and safety](RELEASE_AND_SAFETY.md).
 
@@ -52,8 +48,8 @@ make toolchain
 
 On macOS follow the source's Homebrew instructions and fetch the pinned
 Freedoom archive before building the full ISO. WSL users should run the Linux
-setup inside the distribution. These newer setup instructions are not evidence
-of a completed new ISO build; see the source's `docs/build/BUILDING.md`.
+setup inside the distribution. See the source's `docs/build/BUILDING.md` for
+current build dependencies and targets.
 
 ## Building from the source checkout
 
@@ -61,12 +57,15 @@ of a completed new ISO build; see the source's `docs/build/BUILDING.md`.
 git clone https://github.com/chanatun-volatilis/VolatilisOS-source-code.git
 cd VolatilisOS-source-code
 
-make toolchain          # inspect the selected tools
-make kernels            # build both independently booting kernels
-make iso                # master ISO + standalone rescue ISOs
-make run                # GUI development guest
-make run-iso            # master ISO guest
-make run-img            # raw image guest
+make architecture-targets-check
+make kernels            # both independent i386 edition kernels
+make ARCH=i386 iso      # i386 master ISO + standalone rescue ISOs
+make ARCH=x86_64 kernel # native 64-bit experimental kernel
+make iso64              # experimental BIOS ISO
+make iso-all            # stage both release images under dist/
+make check64            # x86-64 QEMU regression cases
+make ARCH=i386 check-iso QA_TIMEOUT=90
+make check-iso64        # x86-64 ISO entries and framebuffer pixels
 ```
 
 On Windows PowerShell with WSL 2 installed:
@@ -76,7 +75,7 @@ On Windows PowerShell with WSL 2 installed:
 .\scripts\development\build-windows.ps1 -Target rebuild-all
 ```
 
-Generated files include `build/kernel-gui`, `build/kernel-cli`, `build/volatilis-master.iso`, `build/backups/volatilis-gui.iso`, `build/backups/volatilis-cli.iso`, and `build/os.img`. The source checkout may also have persistent VM images; **do not run two writable VMs against the same image**.
+Generated files include `build/kernel-gui`, `build/kernel-cli`, `build/volatilis-master.iso`, `build/backups/volatilis-gui.iso`, `build/backups/volatilis-cli.iso`, `build/x86_64/volatilis-x86_64.iso`, and the two `dist/VolatilisOS-*.iso` release images. The source checkout may also have persistent VM images; **do not run two writable VMs against the same image**.
 
 For a clean release reconstruction, source documentation also describes `make rebuild-all`. Consult the source's `docs/build/BUILDING.md` and `Makefile` for the exact current targets.
 
@@ -94,7 +93,7 @@ make qa-report                       # summarize provenance and results
 make release-gate                    # decide NO-GO / PRERELEASE / RELEASE CANDIDATE
 ```
 
-The 24 November public artifacts were built from the baseline above. Their release run passed `run-core`, `vpkcheck`, both kernels, smoke, standalone ISO smoke, the four-scenario ISO suite, the eight-scenario installed suite, installed pointer checks, icon/theme checks and rendering checks. Availability still varies with the host toolchain. A linked kernel is not proof of a successful boot; an emulator pass is not proof of safe physical-hardware installation. `make release-gate` does not publish a build.
+The older 24 November root artifacts passed `run-core`, `vpkcheck`, both kernels, smoke, standalone ISO smoke, the four-scenario ISO suite, the eight-scenario installed suite, installed pointer checks, icon/theme checks and rendering checks. The current images have their own source commit and release checksums. Availability still varies with the host toolchain. A linked kernel is not proof of a successful boot; an emulator pass is not proof of safe physical-hardware installation. `make release-gate` does not publish a build.
 
 Useful source references (if you have permission): `docs/QA_REPORT.md`, `docs/RELEASE_GATE.md`, `docs/HARDWARE_PREFLIGHT.md`, `docs/INSTALLER_STATE_MACHINE.md`, and `docs/development/CONTRIBUTING.md`.
 
