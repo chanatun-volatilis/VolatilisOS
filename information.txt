@@ -6,9 +6,10 @@ screenshots, published checksums and the newest public documentation, start
 with README.md in this repository.
 
 Release line: VolatilisOS 2.2 Beta, "Navy Horizon"
-ISO build: 24 November 2026, from source-code main at
-549e6d454157675664eeb416975f50d8742b29f4. See README.md, section
-"What's new in the 24 November 2026 build".
+Current ISO release: 5 December 2026, from source-code main at
+3dcd4bf69c243cb9969828808574c6beb9f29798. See the GitHub Release
+linked from README.md. The ISO files tracked in the repository root are
+archived 24 November 2026 builds.
 
 NOTE: The downloadable ISO here is an uploaded snapshot. The source tree is
 developed separately and can be newer than the uploaded binary.
@@ -67,24 +68,27 @@ virtual disks for installation experiments; never risk a disk that stores
 personal data. UEFI live boot has OVMF development evidence, but UEFI
 installation is gated off and Secure Boot is unsupported.
 
-The supported development guest profile is 32-bit x86 with one CPU. SMP,
-arbitrary hardware support and full Linux/Windows application compatibility
+The full desktop guest profile is 32-bit x86 with one CPU. A separate native
+x86-64 BIOS ISO contains only a boot/framebuffer preview and ELF64 probes.
+SMP, arbitrary hardware support and full Linux/Windows application compatibility
 are not claimed. Real-machine BIOS installed boot is still subject to a
 documented retest in the development release gate.
 
-How to try the published GUI ISO
---------------------------------
+How to try the current i386 ISO
+-------------------------------
 
-Install QEMU first. In a directory containing volatilis-gui.iso:
+Install QEMU first. Download VolatilisOS-i386.iso from the release linked
+in README.md, then run:
 
-    qemu-system-i386 -m 1024 -cdrom volatilis-gui.iso -boot d
+    qemu-system-i386 -m 1024 -cdrom VolatilisOS-i386.iso -boot d
 
-For the CLI edition:
+Choose the GUI or CLI edition in its boot menu. To preview the separate
+experimental x86-64 kernel:
 
-    qemu-system-i386 -m 512 -cdrom volatilis-cli.iso -boot d
+    qemu-system-x86_64 -m 256 -cdrom VolatilisOS-x86_64-experimental.iso -boot d
 
-For the master selection menu, unpack volatilis-master.iso.zip and boot
-volatilis.iso with QEMU. These commands do not attach a host physical disk.
+These commands do not attach a host physical disk. The older standalone
+GUI/CLI and zipped master images remain available as archived root files.
 
 Source code and build instructions
 ----------------------------------
@@ -96,11 +100,12 @@ The current authoritative source lives in a separate *private* repository:
 
 If you have access, build commands in that source checkout include:
 
-    make toolchain
     make kernels
-    make iso
-    make run
-    make check-iso QA_TIMEOUT=90
+    make ARCH=i386 iso
+    make iso64
+    make iso-all
+    make ARCH=i386 check-iso QA_TIMEOUT=90
+    make check-iso64
 
 These commands do NOT run from the public image-only repository.
 They are for developers with the private source and an appropriate toolchain.
