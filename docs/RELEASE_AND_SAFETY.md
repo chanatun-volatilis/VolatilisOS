@@ -1,44 +1,39 @@
 # Downloads, installer safety and release notes
 
-**Public binary line:** VolatilisOS 2.2 Beta — “Navy Horizon”.  
-**Published build:** private `VolatilisOS-source-code` at `549e6d454157675664eeb416975f50d8742b29f4` on 24 November 2026.
+**Public binary line:** VolatilisOS 2.2 Beta — “Navy Horizon”.
+**Current release source:** private `VolatilisOS-source-code` commit `3dcd4bf69c243cb9969828808574c6beb9f29798` (5 December 2026).
+**Archived root files:** source commit `549e6d454157675664eeb416975f50d8742b29f4` (24 November 2026).
 
-The binaries in this repository are **fixed uploaded artifacts**. They do not automatically pick up new drivers, kernel fixes or features when the source repository advances. The files were rebuilt, boot-tested and independently hashed for this documentation update; their checksums appear in [README.md](../README.md).
+The current downloads are fixed [GitHub Release assets](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798), with `BUILD-INFO` and `SHA256SUMS`. They do not automatically pick up new source changes. The older ISO files in the repository root are retained as an archive; their checksums remain in [README.md](../README.md).
 
 ## Choose a download
 
-| File | Recommended use |
+| Current release asset | Recommended use |
 | --- | --- |
-| [`volatilis-gui.iso`](../volatilis-gui.iso) | Boot directly into the GUI edition |
-| [`volatilis-cli.iso`](../volatilis-cli.iso) | Boot the CLI edition |
-| [`volatilis-master.iso.zip`](../volatilis-master.iso.zip) | Unzip to `volatilis.iso`; choose GUI/CLI live boot or graphical/command-line installation |
+| [VolatilisOS-i386.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798/VolatilisOS-i386.iso) | Boot the full 32-bit GUI or CLI edition, or choose an installer mode |
+| [VolatilisOS-x86_64-experimental.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798/VolatilisOS-x86_64-experimental.iso) | Preview the native 64-bit BIOS kernel and ELF64 probes; **no desktop or installer** |
 
 For the least risky first experience, use a new virtual machine with no host disks attached. An ISO boot alone does not mean an installation has taken place.
 
 ## Verify what you downloaded
 
-From the same directory as your ISO or ZIP:
+Download [SHA256SUMS](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798/SHA256SUMS) and both ISO assets into one directory, then run:
 
 ```sh
-sha256sum volatilis-gui.iso
-sha256sum volatilis-cli.iso
-sha256sum volatilis-master.iso.zip
-
-# If using the master ISO:
-unzip volatilis-master.iso.zip
-sha256sum volatilis.iso
+sha256sum -c SHA256SUMS          # Linux
+shasum -a 256 -c SHA256SUMS     # macOS
 ```
 
-Compare those values with the checksums published in [README.md](../README.md). Checksums detect unexpected changes/corruption relative to the published values; they are not a digital signature or a guarantee of safety.
+The release's `BUILD-INFO` names the source commit. Checksums detect unexpected changes or corruption relative to the published values; they are not a digital signature or a guarantee of safety. The older repository-root downloads have separate checksums in [README.md](../README.md).
 
 ## Try it in QEMU
 
 ```sh
-qemu-system-i386 -m 1024 -cdrom volatilis-gui.iso -boot d
-qemu-system-i386 -m 512  -cdrom volatilis-cli.iso -boot d
+qemu-system-i386 -m 1024 -cdrom VolatilisOS-i386.iso -boot d
+qemu-system-x86_64 -m 256 -cdrom VolatilisOS-x86_64-experimental.iso -boot d
 ```
 
-The GUI and CLI are **separate kernels**. The master image selects between them at boot. A 32-bit-capable legacy-BIOS virtual-machine profile is the conservative starting point. Physical hardware support is selective and may differ from QEMU.
+The GUI and CLI are **separate 32-bit kernels**. The i386 image selects between them at boot. The x86-64 image is a separate kernel preview. A legacy-BIOS VM profile is the conservative starting point. Physical hardware support is selective and may differ from QEMU.
 
 ## About installation
 
