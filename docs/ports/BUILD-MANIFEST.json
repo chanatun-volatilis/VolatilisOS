@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "architecture": "x86_64",
+  "source_commit": "cdce09ed19828c502571a609d83376db0c2d7965",
+  "source_tree": "4bb2b6bd22cf332fc909534260bbb3814f36621f",
+  "branch": "x86_64",
+  "artifacts": [
+    {
+      "path": "build/x86_64/kernel-x86_64.elf",
+      "bytes": 5562984,
+      "sha256": "813b23908187de7ada5f5b3e7e38060fe62495002c2897c56858517affab6b85"
+    },
+    {
+      "path": "build/x86_64/volatilis-x86_64.iso",
+      "bytes": 8282112,
+      "sha256": "33e24265dd0f2d17041707671258a8a8dc57e139591a041ab0aa8d3ef9a949a7"
+    },
+    {
+      "path": "build/x86_64/initrd-native64.img",
+      "bytes": 7992,
+      "sha256": "80adf8057aaef386bb4489e507faf4fe0058217ab5479f1509c0702d31c40210"
+    },
+    {
+      "path": "build/x86_64/qa/run64-uefi.iso",
+      "bytes": 14995456,
+      "sha256": "0296eb17648679178654728ae9afc0558d844049ea9c5b8c6f26dc997183e677"
+    }
+  ],
+  "release_status": "experimental; boot media and installation acceptance remain separate gates"
+}
