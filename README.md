@@ -36,3 +36,7 @@ build/x86_64; make ARCH=x86_64 manifest64 records clean-source provenance.
 The draft ABI lacks native libc/file/socket APIs and a complete SDK.
 Native installation, fresh installed-disk boot and hardware acceptance remain
 unfinished. This branch does not claim a stable installable x86_64 release.
+
+[Validation artifact manifest](docs/ports/BUILD-MANIFEST.json) records the
+actual source commit and local kernel/ISO/initramfs SHA256 values. The BIOS
+and EFI images are separate validation artifacts, not a new published release.
