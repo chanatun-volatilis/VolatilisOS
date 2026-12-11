@@ -30,3 +30,7 @@ No ARM release image or download link is published. Actual local foundation
 artifacts and source/SHA256 manifests are under build/arm64 in the source
 checkout. The inherited public i386 ISOs are excluded from this branch; main's
 historical files and existing releases remain untouched.
+
+[Validation artifact manifest](docs/ports/BUILD-MANIFEST.json) records the
+actual source commit and local Image/ELF SHA256 values. It is evidence for
+the foundation build, not a downloadable ARM release.

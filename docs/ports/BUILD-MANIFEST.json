@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "architecture": "arm64",
+  "source_commit": "a2ed3464110ab6333a40e99324e6b0098b3b8f61",
+  "source_tree": "d744cd49b7e062ace39c43344781b6f1d8cf4b64",
+  "branch": "ARM64-VOS",
+  "artifacts": [
+    {
+      "path": "build/arm64/kernel-arm64.elf",
+      "bytes": 82408,
+      "sha256": "5ca3ce9f2f165b7766d2c91bef22486d2788a6ef0c31eb4fa031f876b5095252"
+    },
+    {
+      "path": "build/arm64/Image",
+      "bytes": 5779,
+      "sha256": "3f89405dde0d03060444f970069bd63bcdd2a2a583e20079d259310d55f07ee3"
+    }
+  ],
+  "release_status": "experimental; boot media and installation acceptance remain separate gates"
+}
