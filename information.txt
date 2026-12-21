@@ -7,8 +7,8 @@ with README.md in this repository.
 
 Release line: VolatilisOS 2.2 Beta, "Navy Horizon"
 Current ISO release: 21 December 2026, from source-code main at
-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b. See the GitHub Release
-linked from README.md. The ISO files tracked in the repository root are
+fc4d9d6d75ce19c99fa4d428a042c6585d9d470b. The images are in the
+downloads/2.2-beta-2026-12-21 folder of this repository. The ISO files tracked in the repository root are
 archived 24 November 2026 builds.
 
 NOTE: The downloadable ISO here is an uploaded snapshot. The source tree is
