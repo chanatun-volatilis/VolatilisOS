@@ -1,11 +1,11 @@
 # VolatilisOS development status
 
-**Status snapshot:** 5 December 2026
+**Status snapshot:** 21 December 2026
 **Release line:** VolatilisOS **2.2 Beta — “Navy Horizon”**
-**Current ISO source reference:** `chanatun-volatilis/VolatilisOS-source-code` `main` at `3dcd4bf69c243cb9969828808574c6beb9f29798`
+**Current ISO source reference:** `chanatun-volatilis/VolatilisOS-source-code` `main` at `fc4d9d6d75ce19c99fa4d428a042c6585d9d470b`
 **Scope:** Full i386 editions plus an experimental native x86-64 kernel image; **not** physical-hardware certification.
 
-> **Current downloads:** the [12 December release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-ea43e8a4869e527e0a2e70b232a60179e5a1e66c) contains the i386 master ISO, standalone i386 GUI and CLI ISOs, and an experimental x86-64 ISO (BIOS + UEFI), with checksums and source provenance. See its [verification record](RELEASE_2026-12-12.md). The three ISO files tracked in the repository root are older 24 November builds from `549e6d45`.
+> **Current downloads:** the [21 December release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b) contains the i386 master ISO, standalone i386 GUI and CLI ISOs, and an experimental x86-64 ISO (BIOS + UEFI), with checksums and source provenance. See its [verification record](RELEASE_2026-12-21.md). The three ISO files tracked in the repository root are older 24 November builds from `549e6d45`.
 
 > **Important distinction:** This public repository distributes prebuilt ISO files and screenshots. The separately maintained source repository is currently private. Its development status can move ahead of the prebuilt ISOs here. A capability described below is **not automatically guaranteed** to work on physical hardware; verify the particular artifact and machine.
 
@@ -33,9 +33,11 @@ The table below describes the established GUI/CLI system. The current i386 ISO i
 
 ## Native x86-64 integration
 
-As of the 12 December build, the experimental x86-64 ISO boots the shared VolatilisOS desktop in long mode on both BIOS and UEFI (QEMU-tested: Files, Text Editor typing and saving, window moving). Native 64-bit ELF64 apps run in ring 3 under draft syscall ABI 1, with read-only code, a non-executable stack, per-process file descriptors and file calls (open/read/write/seek/unlink); a fault ends only the faulting app. 32-bit programs are not run on the default 64-bit disc.
+As of the 12 December build (and still in the 21 December build), the experimental x86-64 ISO boots the shared VolatilisOS desktop in long mode on both BIOS and UEFI (QEMU-tested: Files, Text Editor typing and saving, window moving). Native 64-bit ELF64 apps run in ring 3 under draft syscall ABI 1, with read-only code, a non-executable stack, per-process file descriptors and file calls (open/read/write/seek/unlink); a fault ends only the faulting app. 32-bit programs are not run on the default 64-bit disc.
 
-Still missing on x86-64: the installer, a native libc and sockets, argv/environment, fork/exec and signals, package installs, and the 32-bit-only features such as virtual terminals. It has not been tested on real hardware. See the source's `docs/architecture/x86_64/MIGRATION_STATUS.md` for the detailed migration ledger.
+The 21 December build adds: desktop widgets drawn by ring-3 programs, native programs that can start, wait for and stop their own child programs (spawn/wait/kill), a display server that restarts after a crash and supports F11 full screen, and argc/argv for programs built for draft ABI 2.
+
+Still missing on x86-64: the installer, a native libc and sockets, environment export, fork/exec and signals, package installs, and the 32-bit-only features such as virtual terminals. It has not been tested on real hardware. See the source's `docs/architecture/x86_64/MIGRATION_STATUS.md` for the detailed migration ledger.
 
 ## Development since the 24 November archive
 
