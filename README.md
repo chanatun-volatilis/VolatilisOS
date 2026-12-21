@@ -8,7 +8,7 @@ The current **published download line** is **VolatilisOS 2.2 Beta — “Navy Ho
 | --- | --- |
 | **Published version** | 2.2 Beta — *Navy Horizon* |
 | **Current ISO source** | Private source commit `fc4d9d6d75ce19c99fa4d428a042c6585d9d470b` (21 December 2026) |
-| **Current images** | i386 master ISO (GUI + CLI + installer), standalone i386 GUI and CLI ISOs, experimental x86-64 ISO (BIOS + UEFI) |
+| **Current images** | Combined 64+32-bit master ISO, 32-bit-only master ISO (GUI + CLI + installer), standalone i386 GUI and CLI ISOs, experimental x86-64 ISO (BIOS + UEFI). All plain `.iso` files, nothing zipped |
 | **CPU architecture** | Full system: i386; experimental: native x86-64; ARM64 (Raspberry Pi): kernel foundation only, no download |
 | **Recommended first boot** | QEMU or a virtual machine |
 | **Release readiness** | Experimental/beta; **not certified safe for installation on real-user disks** |
@@ -24,7 +24,8 @@ The current images are GitHub Release assets, built from source commit `fc4d9d6d
 
 | Download | What it boots | Size |
 | --- | --- | --- |
-| [VolatilisOS-i386.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386.iso) | **Recommended.** Master disc: try the desktop or command line, or install to disk (legacy BIOS) | 319 MiB |
+| [VolatilisOS-master.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-master.iso) | **New.** One disc with both: starts the 64-bit desktop (BIOS or UEFI) and has a 32-bit menu to try, install or recover | 389 MiB |
+| [VolatilisOS-i386.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386.iso) | **Recommended for installing.** 32-bit-only master disc: try the desktop or command line, or install to disk (legacy BIOS) | 319 MiB |
 | [VolatilisOS-i386-gui.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386-gui.iso) | Desktop only, standalone rescue disc (legacy BIOS) | 131 MiB |
 | [VolatilisOS-i386-cli.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386-cli.iso) | Command line only, small rescue disc (legacy BIOS) | 21 MiB |
 | [VolatilisOS-x86_64-experimental.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-x86_64-experimental.iso) | **Experimental** native 64-bit desktop and 64-bit apps, BIOS and UEFI; no installer | 84 MiB |
@@ -35,6 +36,7 @@ e6c2643c185cc86473d6a997904824d8404d3672089331669077efa18dd9c4df  VolatilisOS-i3
 c6f943a34f4f3471d6f4b82bca16d6f4725144ff68df9b7c3fabd4ee9364ec2e  VolatilisOS-i386-gui.iso
 be303523f7112a1cb74b619e737bf494a09829bb926fbff18736590c07cd88dd  VolatilisOS-i386-cli.iso
 90d77691c42d78df7abee3ee5504ffa1cbffa27647a13aee0784af5e04213c18  VolatilisOS-x86_64-experimental.iso
+89b99acee9a3bbf9eb82b421bb732072b961da20027b5a780faf4dacd535b505  VolatilisOS-master.iso
 ```
 
 Run `sha256sum -c SHA256SUMS` on Linux, or `shasum -a 256 -c SHA256SUMS` on macOS, in the directory containing the images. A checksum detects unexpected changes relative to the release; it is not a signature.
@@ -45,13 +47,14 @@ The previous [5 December 2026 release](https://github.com/chanatun-volatilis/Vol
 
 ## What's new in the 21 December 2026 build
 
+- **One master disc for both architectures.** `VolatilisOS-master.iso` starts the 64-bit desktop and keeps the full 32-bit system (try, install, recovery) in a submenu. Every disc is now published as a plain `.iso`, with nothing to unzip.
 - **Two desktop styles.** *Modern-Native* is the usual desktop. *Retro-Lite* is a lighter classic look with its own desk bar, a menu strip in every window, outline window dragging, no animations and a plain navy desktop. Switch while the desktop runs with `vde switch retro` and `vde switch classic`, or **Settings > Desktop > Use now**. Open windows and unsaved text are kept. `vde set-default` chooses the one used at the next start.
 - **Widgets drawn outside the kernel** (64-bit system). The analog and digital clocks, Calendar, World clock, System status, Processor, Memory & storage, Drawing and Battery widgets are painted by normal ring-3 programs. If one crashes, the desktop draws that widget itself.
 - **More for native 64-bit programs** (experimental). They can start, wait for and stop their own child programs, wait for messages and window events together, and return memory they do not use. The display server restarts itself after a crash and can use the whole screen with F11.
 - **Boot screens that are no longer black.** Recovery, Safe Graphics and safe-graphics installs keep the screen the boot loader set up. Screens whose memory sits above 4 GiB (newer PCs) and 15/16-bit screens now work, and a kernel panic is drawn on screen.
 - **Large files.** Files bigger than 4 GiB can be read on ext, exFAT and NTFS disks (read-only).
 
-**Tested in QEMU (Linux host, no hardware acceleration):** the clean-disc check passed on all four ISOs; 4 of 4 disc boot tests and the GUI/CLI smoke test passed on the published files; install tests passed 8 of 8 and 7 of 7; the 64-bit desktop passed on BIOS and UEFI. Three tests failed (two of them are out of date), see [known problems](docs/RELEASE_2026-12-21.md#known-problems). Not tested on real hardware.
+**Tested in QEMU (Linux host, no hardware acceleration):** the clean-disc check passed on all five ISOs; the combined master boots the 64-bit desktop on BIOS and UEFI; 4 of 4 disc boot tests and the GUI/CLI smoke test passed on the published files; install tests passed 8 of 8 and 7 of 7; the 64-bit desktop passed on BIOS and UEFI. Three tests failed (two of them are out of date), see [known problems](docs/RELEASE_2026-12-21.md#known-problems). Not tested on real hardware.
 
 **ARM / Raspberry Pi:** still a serial-only kernel foundation on the source's ARM branches (no desktop, no disc image), so there is no ARM download yet.
 
