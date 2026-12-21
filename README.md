@@ -2,12 +2,12 @@
 
 **VolatilisOS** is an independently developed, experimental operating system. The full system (desktop **GUI**, command line **CLI** and installer) runs on **32-bit x86**. A native **64-bit x86-64** version now boots the same desktop and runs native 64-bit apps, but it is still experimental and has no installer yet. The project began when I was 12, out of an interest in low-level programming, kernels and operating systems.
 
-The current **published download line** is **VolatilisOS 2.2 Beta — “Navy Horizon”**. Download the current images from the [12 December 2026 release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-ea43e8a4869e527e0a2e70b232a60179e5a1e66c). The ISO files in the root of this repository remain the **24 November 2026 archive**. Prebuilt images do not update automatically when the source changes.
+The current **published download line** is **VolatilisOS 2.2 Beta — “Navy Horizon”**. Download the current images from the [21 December 2026 release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b). The ISO files in the root of this repository remain the **24 November 2026 archive**. Prebuilt images do not update automatically when the source changes.
 
 | | |
 | --- | --- |
 | **Published version** | 2.2 Beta — *Navy Horizon* |
-| **Current ISO source** | Private source commit `ea43e8a4869e527e0a2e70b232a60179e5a1e66c` (12 December 2026) |
+| **Current ISO source** | Private source commit `fc4d9d6d75ce19c99fa4d428a042c6585d9d470b` (21 December 2026) |
 | **Current images** | i386 master ISO (GUI + CLI + installer), standalone i386 GUI and CLI ISOs, experimental x86-64 ISO (BIOS + UEFI) |
 | **CPU architecture** | Full system: i386; experimental: native x86-64; ARM64 (Raspberry Pi): kernel foundation only, no download |
 | **Recommended first boot** | QEMU or a virtual machine |
@@ -16,44 +16,44 @@ The current **published download line** is **VolatilisOS 2.2 Beta — “Navy Ho
 
 **Current technical status:** [What works and what's unfinished](docs/CURRENT_STATUS.md) · [Architecture](docs/ARCHITECTURE.md) · [Build and test](docs/BUILD_AND_TEST.md) · [Download & installation safety](docs/RELEASE_AND_SAFETY.md)
 
-The release includes a `BUILD-INFO` file and SHA-256 checksums for the exact image bytes. See the [12 December release notes](docs/RELEASE_2026-12-12.md) for the test results and limits. The historical notes and screenshots below are not evidence of a feature in a particular download. Physical-hardware installation is still not certified.
+The release includes a `BUILD-INFO` file and SHA-256 checksums for the exact image bytes. See the [21 December release notes](docs/RELEASE_2026-12-21.md) for the test results, known problems and limits. The historical notes and screenshots below are not evidence of a feature in a particular download. Physical-hardware installation is still not certified.
 
-## Download — 2.2 Beta “Navy Horizon” (12 December 2026)
+## Download — 2.2 Beta “Navy Horizon” (21 December 2026)
 
-The current images are GitHub Release assets, built from source commit `ea43e8a4869e527e0a2e70b232a60179e5a1e66c`. Every disc ships with factory settings: no creator account, password, settings or files.
+The current images are GitHub Release assets, built from source commit `fc4d9d6d75ce19c99fa4d428a042c6585d9d470b`. Every disc ships with factory settings: no creator account, password, settings or files.
 
 | Download | What it boots | Size |
 | --- | --- | --- |
-| [VolatilisOS-i386.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-ea43e8a4869e527e0a2e70b232a60179e5a1e66c/VolatilisOS-i386.iso) | **Recommended.** Master disc: try the desktop or command line, or install to disk (legacy BIOS) | 306 MiB |
-| [VolatilisOS-i386-gui.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-ea43e8a4869e527e0a2e70b232a60179e5a1e66c/VolatilisOS-i386-gui.iso) | Desktop only, standalone rescue disc (legacy BIOS) | 127 MiB |
-| [VolatilisOS-i386-cli.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-ea43e8a4869e527e0a2e70b232a60179e5a1e66c/VolatilisOS-i386-cli.iso) | Command line only, small rescue disc (legacy BIOS) | 18 MiB |
-| [VolatilisOS-x86_64-experimental.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-ea43e8a4869e527e0a2e70b232a60179e5a1e66c/VolatilisOS-x86_64-experimental.iso) | **Experimental** native 64-bit desktop and 64-bit apps, BIOS and UEFI; no installer | 17 MiB |
-| [SHA256SUMS](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-ea43e8a4869e527e0a2e70b232a60179e5a1e66c/SHA256SUMS) · [BUILD-INFO](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-ea43e8a4869e527e0a2e70b232a60179e5a1e66c/BUILD-INFO) | Verify downloaded bytes and inspect their source commit | |
+| [VolatilisOS-i386.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386.iso) | **Recommended.** Master disc: try the desktop or command line, or install to disk (legacy BIOS) | 319 MiB |
+| [VolatilisOS-i386-gui.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386-gui.iso) | Desktop only, standalone rescue disc (legacy BIOS) | 131 MiB |
+| [VolatilisOS-i386-cli.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386-cli.iso) | Command line only, small rescue disc (legacy BIOS) | 21 MiB |
+| [VolatilisOS-x86_64-experimental.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-x86_64-experimental.iso) | **Experimental** native 64-bit desktop and 64-bit apps, BIOS and UEFI; no installer | 84 MiB |
+| [SHA256SUMS](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/SHA256SUMS) · [BUILD-INFO](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/BUILD-INFO) | Verify downloaded bytes and inspect their source commit | |
 
 ```text
-ac1a8b0d59022604bfa89ac5ccf5718aed766885c9140b4cd4a07e00586072c5  VolatilisOS-i386.iso
-70f6b0907f3b428a7d997fb682266e696778fe6c6f1f2949cd22996d38ac1cf7  VolatilisOS-i386-gui.iso
-cf1f7563c90e9b995c57f10f5a68dfb87ed4768f4339bd7b6953c38222a9d1ea  VolatilisOS-i386-cli.iso
-a274d9c0a30c8014e85db61c36624326fbde0058d8b226ed42376b055443fd3d  VolatilisOS-x86_64-experimental.iso
+e6c2643c185cc86473d6a997904824d8404d3672089331669077efa18dd9c4df  VolatilisOS-i386.iso
+c6f943a34f4f3471d6f4b82bca16d6f4725144ff68df9b7c3fabd4ee9364ec2e  VolatilisOS-i386-gui.iso
+be303523f7112a1cb74b619e737bf494a09829bb926fbff18736590c07cd88dd  VolatilisOS-i386-cli.iso
+90d77691c42d78df7abee3ee5504ffa1cbffa27647a13aee0784af5e04213c18  VolatilisOS-x86_64-experimental.iso
 ```
 
 Run `sha256sum -c SHA256SUMS` on Linux, or `shasum -a 256 -c SHA256SUMS` on macOS, in the directory containing the images. A checksum detects unexpected changes relative to the release; it is not a signature.
 
-The previous [5 December 2026 release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798) stays available.
+The previous [5 December 2026 release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798) stays available. The 12 December build was tested ([its record](docs/RELEASE_2026-12-12.md)) but its GitHub Release was never published.
 
-## What's new in the 12 December 2026 build
+<p align="center"><a href="screenshots/2026-12-21-desktop.png"><img src="screenshots/2026-12-21-desktop.png" alt="The 21 December 2026 master disc booted in QEMU: desktop icons, analog clock, calendar and system widgets" width="600"></a><br><em>The 21 December master disc, booted in QEMU (800 × 600, default settings).</em></p>
 
-- **Virtual terminals, like Linux** (32-bit system). Ctrl+Alt+F2 … F12 open full-screen text consoles, Ctrl+Alt+F1 returns to the desktop, and the desktop keeps running while hidden. `stopgui`, `startgui` and `restartgui` stop, start and redraw the desktop. Each console has its own login, folder, variables and history.
-- **One kernel for desktop and command line** on the 32-bit master disc and on installed systems.
-- **64-bit desktop.** The experimental x86-64 disc now boots the real VolatilisOS desktop (Files, Text Editor, widgets) on both BIOS and UEFI computers.
-- **Native 64-bit apps** (experimental, draft ABI 1). 64-bit programs run in ring 3 with read-only code and a non-executable stack, open their own windows and use files. Faults in an app end only that app.
-- **Safer image loading.** PNG and JPEG files are decoded in a separate protected worker, and program code is read-only in both 32-bit editions.
-- **Disk and developer tools.** `fdisk`, `mkfs`, `fsck` and `dumpfs`; Developer Mode; packaged app bundles; System Frameworks with SDK headers; `/Volumes/<device>` mounts; a boot log in `/var/log/boot.log`; `diskbench` and `fsbench`.
-- **Honest system identity.** `uname`, `vfetch` and About report the architecture that is really running.
+## What's new in the 21 December 2026 build
 
-**Tested in QEMU (Linux host):** the clean-disc check passed on all four ISOs. 32-bit: 4 of 4 disc boot tests, 8 of 8 install tests and 20 of 20 virtual-terminal checks. 64-bit: desktop boot, typing, saving and moving windows, and a native 64-bit app, each on BIOS and UEFI. Not tested on real hardware.
+- **Two desktop styles.** *Modern-Native* is the usual desktop. *Retro-Lite* is a lighter classic look with its own desk bar, a menu strip in every window, outline window dragging, no animations and a plain navy desktop. Switch while the desktop runs with `vde switch retro` and `vde switch classic`, or **Settings > Desktop > Use now**. Open windows and unsaved text are kept. `vde set-default` chooses the one used at the next start.
+- **Widgets drawn outside the kernel** (64-bit system). The analog and digital clocks, Calendar, World clock, System status, Processor, Memory & storage, Drawing and Battery widgets are painted by normal ring-3 programs. If one crashes, the desktop draws that widget itself.
+- **More for native 64-bit programs** (experimental). They can start, wait for and stop their own child programs, wait for messages and window events together, and return memory they do not use. The display server restarts itself after a crash and can use the whole screen with F11.
+- **Boot screens that are no longer black.** Recovery, Safe Graphics and safe-graphics installs keep the screen the boot loader set up. Screens whose memory sits above 4 GiB (newer PCs) and 15/16-bit screens now work, and a kernel panic is drawn on screen.
+- **Large files.** Files bigger than 4 GiB can be read on ext, exFAT and NTFS disks (read-only).
 
-**ARM / Raspberry Pi:** the `ARM64-VOS` source branch builds a Raspberry Pi 3/4 `kernel8.img` that passed its QEMU `raspi3b` tests, but it is a serial-only kernel foundation (no desktop, no disc image), so there is no ARM download yet. It has not been booted on a real Raspberry Pi.
+**Tested in QEMU (Linux host, no hardware acceleration):** the clean-disc check passed on all four ISOs; 4 of 4 disc boot tests and the GUI/CLI smoke test passed on the published files; install tests passed 8 of 8 and 7 of 7; the 64-bit desktop passed on BIOS and UEFI. Two tests failed, see [known problems](docs/RELEASE_2026-12-21.md#known-problems). Not tested on real hardware.
+
+**ARM / Raspberry Pi:** still a serial-only kernel foundation on the source's ARM branches (no desktop, no disc image), so there is no ARM download yet.
 
 ### Archived 24 November images
 

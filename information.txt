@@ -6,8 +6,8 @@ screenshots, published checksums and the newest public documentation, start
 with README.md in this repository.
 
 Release line: VolatilisOS 2.2 Beta, "Navy Horizon"
-Current ISO release: 12 December 2026, from source-code main at
-ea43e8a4869e527e0a2e70b232a60179e5a1e66c. See the GitHub Release
+Current ISO release: 21 December 2026, from source-code main at
+fc4d9d6d75ce19c99fa4d428a042c6585d9d470b. See the GitHub Release
 linked from README.md. The ISO files tracked in the repository root are
 archived 24 November 2026 builds.
 
@@ -55,6 +55,9 @@ What changed since older GUI documentation
 - The master menu offers graphical and keyboard-only installation. The CLI
   frontend is also available as "vos-install --cli" and uses the established
   checked installer backend.
+- Two desktop styles: Modern-Native (the usual desktop) and Retro-Lite, a
+  lighter classic look. Switch while the desktop runs with "vde switch retro"
+  or "vde switch classic", or in Settings > Desktop. Windows are kept.
 - MOD7 is the factory icon default. Vista, Modern VOS, Native and Android
   themes are selectable in Settings. The imported Windows-derived themes are
   identified as third-party artwork, not original VolatilisOS artwork.
@@ -68,8 +71,9 @@ virtual disks for installation experiments; never risk a disk that stores
 personal data. UEFI live boot has OVMF development evidence, but UEFI
 installation is gated off and Secure Boot is unsupported.
 
-The full desktop guest profile is 32-bit x86 with one CPU. A separate native
-x86-64 BIOS ISO contains only a boot/framebuffer preview and ELF64 probes.
+The full desktop guest profile is 32-bit x86 with one CPU. A separate,
+experimental native x86-64 ISO boots the same desktop on BIOS and UEFI and
+runs native 64-bit programs, but has no installer.
 SMP, arbitrary hardware support and full Linux/Windows application compatibility
 are not claimed. Real-machine BIOS installed boot is still subject to a
 documented retest in the development release gate.
