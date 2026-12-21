@@ -51,7 +51,7 @@ The previous [5 December 2026 release](https://github.com/chanatun-volatilis/Vol
 - **Boot screens that are no longer black.** Recovery, Safe Graphics and safe-graphics installs keep the screen the boot loader set up. Screens whose memory sits above 4 GiB (newer PCs) and 15/16-bit screens now work, and a kernel panic is drawn on screen.
 - **Large files.** Files bigger than 4 GiB can be read on ext, exFAT and NTFS disks (read-only).
 
-**Tested in QEMU (Linux host, no hardware acceleration):** the clean-disc check passed on all four ISOs; 4 of 4 disc boot tests and the GUI/CLI smoke test passed on the published files; install tests passed 8 of 8 and 7 of 7; the 64-bit desktop passed on BIOS and UEFI. Two tests failed, see [known problems](docs/RELEASE_2026-12-21.md#known-problems). Not tested on real hardware.
+**Tested in QEMU (Linux host, no hardware acceleration):** the clean-disc check passed on all four ISOs; 4 of 4 disc boot tests and the GUI/CLI smoke test passed on the published files; install tests passed 8 of 8 and 7 of 7; the 64-bit desktop passed on BIOS and UEFI. Three tests failed (two of them are out of date), see [known problems](docs/RELEASE_2026-12-21.md#known-problems). Not tested on real hardware.
 
 **ARM / Raspberry Pi:** still a serial-only kernel foundation on the source's ARM branches (no desktop, no disc image), so there is no ARM download yet.
 
