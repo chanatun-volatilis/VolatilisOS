@@ -5,7 +5,7 @@
 **Current ISO source reference:** `chanatun-volatilis/VolatilisOS-source-code` `main` at `fc4d9d6d75ce19c99fa4d428a042c6585d9d470b`
 **Scope:** Full i386 editions plus an experimental native x86-64 kernel image; **not** physical-hardware certification.
 
-> **Current downloads:** the [21 December release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b) contains the i386 master ISO, standalone i386 GUI and CLI ISOs, and an experimental x86-64 ISO (BIOS + UEFI), with checksums and source provenance. See its [verification record](RELEASE_2026-12-21.md). The three ISO files tracked in the repository root are older 24 November builds from `549e6d45`.
+> **Current downloads:** the [21 December downloads](../downloads/2.2-beta-2026-12-21/) contain the combined 64+32-bit master, the 32-bit-only master, standalone i386 GUI and CLI ISOs, an experimental x86-64 ISO (BIOS + UEFI) and ARM64 developer images, with checksums and source provenance. See its [verification record](RELEASE_2026-12-21.md). The three ISO files tracked in the repository root are older 24 November builds from `549e6d45`.
 
 > **Important distinction:** This public repository distributes prebuilt ISO files and screenshots. The separately maintained source repository is currently private. Its development status can move ahead of the prebuilt ISOs here. A capability described below is **not automatically guaranteed** to work on physical hardware; verify the particular artifact and machine.
 

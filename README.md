@@ -2,14 +2,14 @@
 
 **VolatilisOS** is an independently developed, experimental operating system. The full system (desktop **GUI**, command line **CLI** and installer) runs on **32-bit x86**. A native **64-bit x86-64** version now boots the same desktop and runs native 64-bit apps, but it is still experimental and has no installer yet. The project began when I was 12, out of an interest in low-level programming, kernels and operating systems.
 
-The current **published download line** is **VolatilisOS 2.2 Beta — “Navy Horizon”**. Download the current images from the [21 December 2026 release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b). The ISO files in the root of this repository remain the **24 November 2026 archive**. Prebuilt images do not update automatically when the source changes.
+The current **published download line** is **VolatilisOS 2.2 Beta — “Navy Horizon”**. Download the current images from the [`downloads/2.2-beta-2026-12-21`](downloads/2.2-beta-2026-12-21/) folder in this repository. The ISO files in the root of this repository remain the **24 November 2026 archive**. Prebuilt images do not update automatically when the source changes.
 
 | | |
 | --- | --- |
 | **Published version** | 2.2 Beta — *Navy Horizon* |
 | **Current ISO source** | Private source commit `fc4d9d6d75ce19c99fa4d428a042c6585d9d470b` (21 December 2026) |
-| **Current images** | Combined 64+32-bit master ISO, 32-bit-only master ISO (GUI + CLI + installer), standalone i386 GUI and CLI ISOs, experimental x86-64 ISO (BIOS + UEFI). All plain `.iso` files, nothing zipped |
-| **CPU architecture** | Full system: i386; experimental: native x86-64; ARM64 (Raspberry Pi): kernel foundation only, no download |
+| **Current images** | Combined 64+32-bit master ISO, 32-bit-only master ISO (GUI + CLI + installer), standalone i386 GUI and CLI ISOs, experimental x86-64 ISO (BIOS + UEFI), Raspberry Pi 3/4 and ARM64 virt developer images. All plain `.iso` files, nothing zipped |
+| **CPU architecture** | Full system: i386; experimental: native x86-64; ARM64 (Raspberry Pi 3/4 and QEMU virt): serial-only developer images |
 | **Recommended first boot** | QEMU or a virtual machine |
 | **Release readiness** | Experimental/beta; **not certified safe for installation on real-user disks** |
 | **Development source** | [VolatilisOS-source-code](https://github.com/chanatun-volatilis/VolatilisOS-source-code) (currently private) |
@@ -20,16 +20,18 @@ The release includes a `BUILD-INFO` file and SHA-256 checksums for the exact ima
 
 ## Download — 2.2 Beta “Navy Horizon” (21 December 2026)
 
-The current images are GitHub Release assets, built from source commit `fc4d9d6d75ce19c99fa4d428a042c6585d9d470b`. Every disc ships with factory settings: no creator account, password, settings or files.
+The current images are in [`downloads/2.2-beta-2026-12-21`](downloads/2.2-beta-2026-12-21/), built from source commit `fc4d9d6d75ce19c99fa4d428a042c6585d9d470b`. Every disc ships with factory settings: no creator account, password, settings or files. Click a file, then **Download raw file**. The three largest files are stored with Git LFS, so a `git clone` without Git LFS gets small pointer files instead of the images.
 
 | Download | What it boots | Size |
 | --- | --- | --- |
-| [VolatilisOS-master.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-master.iso) | **New.** One disc with both: starts the 64-bit desktop (BIOS or UEFI) and has a 32-bit menu to try, install or recover | 389 MiB |
-| [VolatilisOS-i386.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386.iso) | **Recommended for installing.** 32-bit-only master disc: try the desktop or command line, or install to disk (legacy BIOS) | 319 MiB |
-| [VolatilisOS-i386-gui.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386-gui.iso) | Desktop only, standalone rescue disc (legacy BIOS) | 131 MiB |
-| [VolatilisOS-i386-cli.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-i386-cli.iso) | Command line only, small rescue disc (legacy BIOS) | 21 MiB |
-| [VolatilisOS-x86_64-experimental.iso](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/VolatilisOS-x86_64-experimental.iso) | **Experimental** native 64-bit desktop and 64-bit apps, BIOS and UEFI; no installer | 84 MiB |
-| [SHA256SUMS](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/SHA256SUMS) · [BUILD-INFO](https://github.com/chanatun-volatilis/VolatilisOS/releases/download/vos-build-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b/BUILD-INFO) | Verify downloaded bytes and inspect their source commit | |
+| [VolatilisOS-master.iso](downloads/2.2-beta-2026-12-21/VolatilisOS-master.iso) | **New.** One disc with both: starts the 64-bit desktop (BIOS or UEFI) and has a 32-bit menu to try, install or recover | 389 MiB |
+| [VolatilisOS-i386.iso](downloads/2.2-beta-2026-12-21/VolatilisOS-i386.iso) | **Recommended for installing.** 32-bit-only master disc: try the desktop or command line, or install to disk (legacy BIOS) | 319 MiB |
+| [VolatilisOS-i386-gui.iso](downloads/2.2-beta-2026-12-21/VolatilisOS-i386-gui.iso) | Desktop only, standalone rescue disc (legacy BIOS) | 131 MiB |
+| [VolatilisOS-i386-cli.iso](downloads/2.2-beta-2026-12-21/VolatilisOS-i386-cli.iso) | Command line only, small rescue disc (legacy BIOS) | 21 MiB |
+| [VolatilisOS-x86_64-experimental.iso](downloads/2.2-beta-2026-12-21/VolatilisOS-x86_64-experimental.iso) | **Experimental** native 64-bit desktop and 64-bit apps, BIOS and UEFI; no installer | 84 MiB |
+| [VolatilisOS-RaspberryPi4-arm64.img](downloads/2.2-beta-2026-12-21/VolatilisOS-RaspberryPi4-arm64.img) · [Pi 3](downloads/2.2-beta-2026-12-21/VolatilisOS-RaspberryPi3-arm64.img) | **ARM developer test only.** Raspberry Pi SD-card image: serial-only kernel, no desktop, never booted on a real board | 65 MiB |
+| [VolatilisOS-arm64-virt.Image](downloads/2.2-beta-2026-12-21/VolatilisOS-arm64-virt.Image) | **ARM developer test only.** Kernel for QEMU's `virt` machine (serial-only) | 13 KiB |
+| [SHA256SUMS](downloads/2.2-beta-2026-12-21/SHA256SUMS) · [BUILD-INFO](downloads/2.2-beta-2026-12-21/BUILD-INFO) | Verify downloaded bytes and inspect their source commit | |
 
 ```text
 e6c2643c185cc86473d6a997904824d8404d3672089331669077efa18dd9c4df  VolatilisOS-i386.iso
@@ -37,6 +39,9 @@ c6f943a34f4f3471d6f4b82bca16d6f4725144ff68df9b7c3fabd4ee9364ec2e  VolatilisOS-i3
 be303523f7112a1cb74b619e737bf494a09829bb926fbff18736590c07cd88dd  VolatilisOS-i386-cli.iso
 90d77691c42d78df7abee3ee5504ffa1cbffa27647a13aee0784af5e04213c18  VolatilisOS-x86_64-experimental.iso
 89b99acee9a3bbf9eb82b421bb732072b961da20027b5a780faf4dacd535b505  VolatilisOS-master.iso
+bb6f73ce957f46da0cef30df77bdfefbc217e9ca71f158cc26d378d3c900bed7  VolatilisOS-RaspberryPi3-arm64.img
+1f8c0ba8caf00b3249147470827dc32981deb93b33c2cba634bce4f0fb7c8b36  VolatilisOS-RaspberryPi4-arm64.img
+5b2ccf069889696328faf8ae867ea665a5ec22086b427aa05131679a0e31ee1c  VolatilisOS-arm64-virt.Image
 ```
 
 Run `sha256sum -c SHA256SUMS` on Linux, or `shasum -a 256 -c SHA256SUMS` on macOS, in the directory containing the images. A checksum detects unexpected changes relative to the release; it is not a signature.
@@ -56,7 +61,7 @@ The previous [5 December 2026 release](https://github.com/chanatun-volatilis/Vol
 
 **Tested in QEMU (Linux host, no hardware acceleration):** the clean-disc check passed on all five ISOs; the combined master boots the 64-bit desktop on BIOS and UEFI; 4 of 4 disc boot tests and the GUI/CLI smoke test passed on the published files; install tests passed 8 of 8 and 7 of 7; the 64-bit desktop passed on BIOS and UEFI. Three tests failed (two of them are out of date), see [known problems](docs/RELEASE_2026-12-21.md#known-problems). Not tested on real hardware.
 
-**ARM / Raspberry Pi:** still a serial-only kernel foundation on the source's ARM branches (no desktop, no disc image), so there is no ARM download yet.
+**ARM / Raspberry Pi:** the ARM64 downloads are serial-only kernel foundations for developers (no desktop, no installer). The Pi 3 image and the virt kernel passed their QEMU tests; QEMU cannot emulate a Pi 4, so that image is only structure-checked. None has been booted on a real board.
 
 ### Archived 24 November images
 
