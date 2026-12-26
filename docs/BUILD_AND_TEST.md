@@ -75,7 +75,24 @@ On Windows PowerShell with WSL 2 installed:
 .\scripts\development\build-windows.ps1 -Target rebuild-all
 ```
 
-Generated files include `build/kernel-gui`, `build/kernel-cli`, `build/volatilis-master.iso`, `build/backups/volatilis-gui.iso`, `build/backups/volatilis-cli.iso`, `build/x86_64/volatilis-x86_64.iso`, and the two `dist/VolatilisOS-*.iso` release images. The source checkout may also have persistent VM images; **do not run two writable VMs against the same image**.
+PC images are written under `build/ISO/`. ARM64 developer builds use the
+board-specific `image` target. Use one writable VM per persistent disk image.
+
+Current development source provides these edition commands:
+
+```sh
+make iso-editions
+make iso-plan ARCH=x86_64 EDITION=full
+make iso ARCH=x86_64 EDITION=minimal
+make build-default
+```
+
+Named editions write an ISO and a JSON report containing its SHA-256 and byte
+count. The default combined installer builds the full x86-64 and i386 payloads
+and boots x86-64 first on capable PCs. It requires the full offline sources,
+the Firefox kit or its supported local source build, and the genuine i686-elf
+toolchain. The release notes identify the commands and tests used for each
+published download. [26 December release notes](RELEASE_2026-12-26.md)
 
 For a clean release reconstruction, source documentation also describes `make rebuild-all`. Consult the source's `docs/build/BUILDING.md` and `Makefile` for the exact current targets.
 
