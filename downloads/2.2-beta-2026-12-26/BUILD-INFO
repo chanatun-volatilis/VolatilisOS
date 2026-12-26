@@ -1,0 +1,10 @@
+source_repository=chanatun-volatilis/VolatilisOS-source-code
+source_commit=d20c47fed1ab9c588544539c1bdf2f16754ee856
+channel=development-prerelease
+built_utc=2026-12-26T05:24:00Z
+master=VolatilisOS-master.iso: combined BIOS+UEFI disc, 64-bit desktop by default, 32-bit Try/Install/Recovery submenu
+i386=32-bit-only GUI+CLI master BIOS ISO (installer), plus standalone GUI and CLI rescue ISOs
+x86_64=BIOS+UEFI ISO: desktop, native 64-bit apps, Firefox-based Web Browser, installer (BIOS and UEFI)
+arm64=developer test images: QEMU virt kernel Image and Raspberry Pi 3/4 SD-card images. Serial-only kernel foundation: no desktop, no installer, never booted on a real board
+factory_media_check=PASSED on every PC ISO (no creator settings or personal files)
+verification=Linux QEMU (TCG, no KVM) in a cloud container; physical hardware not tested

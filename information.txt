@@ -6,9 +6,9 @@ screenshots, published checksums and the newest public documentation, start
 with README.md in this repository.
 
 Release line: VolatilisOS 2.2 Beta, "Navy Horizon"
-Current ISO release: 21 December 2026, from source-code main at
-fc4d9d6d75ce19c99fa4d428a042c6585d9d470b. The images are in the
-downloads/2.2-beta-2026-12-21 folder of this repository. The ISO files tracked in the repository root are
+Current ISO release: 26 December 2026, from source-code main at
+d20c47fed1ab9c588544539c1bdf2f16754ee856. The images are in the
+downloads/2.2-beta-2026-12-26 folder of this repository. The ISO files tracked in the repository root are
 archived 24 November 2026 builds.
 
 NOTE: The downloadable ISO here is an uploaded snapshot. The source tree is
@@ -73,7 +73,7 @@ installation is gated off and Secure Boot is unsupported.
 
 The full desktop guest profile is 32-bit x86 with one CPU. A separate,
 experimental native x86-64 ISO boots the same desktop on BIOS and UEFI and
-runs native 64-bit programs, but has no installer.
+runs native 64-bit programs. Its installer is tested only in virtual machines.
 SMP, arbitrary hardware support and full Linux/Windows application compatibility
 are not claimed. Real-machine BIOS installed boot is still subject to a
 documented retest in the development release gate.
@@ -87,9 +87,9 @@ in README.md, then run:
     qemu-system-i386 -m 1024 -cdrom VolatilisOS-i386.iso -boot d
 
 Choose the GUI or CLI edition in its boot menu. To try the experimental
-native 64-bit desktop (BIOS or UEFI, no installer yet):
+native 64-bit desktop (BIOS or UEFI):
 
-    qemu-system-x86_64 -m 512 -cdrom VolatilisOS-x86_64-experimental.iso -boot d
+    qemu-system-x86_64 -m 4G -cdrom VolatilisOS-x86_64.iso -boot d
 
 These commands do not attach a host physical disk. The older standalone
 GUI/CLI and zipped master images remain available as archived root files.

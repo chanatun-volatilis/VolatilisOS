@@ -1,3 +1,7 @@
 downloads/2.2-beta-2026-12-21/VolatilisOS-master.iso filter=lfs diff=lfs merge=lfs -text
 downloads/2.2-beta-2026-12-21/VolatilisOS-i386.iso filter=lfs diff=lfs merge=lfs -text
 downloads/2.2-beta-2026-12-21/VolatilisOS-i386-gui.iso filter=lfs diff=lfs merge=lfs -text
+downloads/2.2-beta-2026-12-26/VolatilisOS-master.iso filter=lfs diff=lfs merge=lfs -text
+downloads/2.2-beta-2026-12-26/VolatilisOS-i386.iso filter=lfs diff=lfs merge=lfs -text
+downloads/2.2-beta-2026-12-26/VolatilisOS-i386-gui.iso filter=lfs diff=lfs merge=lfs -text
+downloads/2.2-beta-2026-12-26/VolatilisOS-x86_64.iso filter=lfs diff=lfs merge=lfs -text
