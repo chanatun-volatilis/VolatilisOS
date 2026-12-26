@@ -48,7 +48,7 @@ Run `sha256sum -c SHA256SUMS` on Linux, or `shasum -a 256 -c SHA256SUMS` on macO
 
 The previous [5 December 2026 release](https://github.com/chanatun-volatilis/VolatilisOS/releases/tag/vos-build-3dcd4bf69c243cb9969828808574c6beb9f29798) stays available. The 12 December build was tested ([its record](docs/RELEASE_2026-12-12.md)) but its GitHub Release was never published.
 
-<p align="center"><a href="screenshots/2026-12-21-desktop.png"><img src="screenshots/2026-12-21-desktop.png" alt="The 21 December 2026 master disc booted in QEMU: desktop icons, analog clock, calendar and system widgets" width="600"></a><br><em>The 21 December master disc, booted in QEMU (800 × 600, default settings).</em></p>
+<p align="center"><a href="screenshots/22desktop.png"><img src="screenshots/2026-12-21-desktop.png" alt="The 21 December 2026 master disc booted in QEMU: desktop icons, analog clock, calendar and system widgets" width="600"></a><br><em>The 21 December master disc, booted in QEMU (800 × 600, default settings).</em></p>
 
 ## What's new in the 21 December 2026 build
 
