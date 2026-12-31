@@ -1,5 +1,6 @@
 # VolatilisOS architecture overview
 
+<<<<<<< HEAD
 This is a short, public-facing tour of the source layout at `VolatilisOS-source-code` commit `3dcd4bf69c243cb9969828808574c6beb9f29798` (5 December 2026). Source access may be restricted. Paths refer to the **source repository**, not the prebuilt-binary repository you are reading.
 
 ## Two editions, two kernels
@@ -25,13 +26,41 @@ boot/ (BIOS, GRUB/Multiboot, UEFI experiments)
                            libraries/
                                     |
                            userspace/ + vscript/
+=======
+Paths refer to the VolatilisOS development source repository, which requires source access. The release notes record what has been tested in the published images. [26 December release notes](RELEASE_2026-12-26.md)
+
+## Kernel and interfaces
+
+The main PC boot paths share kernel facilities across the desktop, console
+and recovery sessions. The native x86-64 and i386 targets build their own
+kernel binaries. The i386 release build also carries a legacy text rescue
+kernel. ARM64 QEMU virt and Raspberry Pi 3/4 have diagnostic kernels with
+serial output.
+
+```text
+                  Architecture-specific boot
+                              |
+                             src/
+                kernel + drivers + filesystems
+                     networking + runtime
+                         /          \
+                  CLI / VScript      VDE session
+                                     /         \
+                             Modern-Native    Retro-Lite
+>>>>>>> eebed5bcbe9c3a2d58ef2702c91b9db6ed9d118a
 ```
 
 The arrows indicate source responsibilities, not an exact boot or memory-initialization sequence.
 
 ### Privilege model
 
+<<<<<<< HEAD
 `kernel/core/` owns privileged CPU, interrupts, memory, process and scheduler behavior. `kernel/services/` provides storage, console, device, networking, app and other coordination. **These services currently run in the privileged kernel address space**; the naming is an organizational refactor, not a microkernel or isolated userspace-service design.
+=======
+`src/kernel/core/` owns CPU, interrupt, memory, process and scheduler behavior.
+`src/kernel/services/` coordinates storage, consoles, devices, networking and
+applications in the privileged kernel address space.
+>>>>>>> eebed5bcbe9c3a2d58ef2702c91b9db6ed9d118a
 
 Userspace programs use ELF loading, a shared/versioned system-call ABI and the supported libc/SDK. Not every GUI built-in app is a ring-3 userspace program.
 
@@ -39,6 +68,7 @@ Userspace programs use ELF loading, a shared/versioned system-call ABI and the s
 
 | Source directory | Responsibility |
 | --- | --- |
+<<<<<<< HEAD
 | `boot/` | BIOS/Multiboot, GRUB and experimental UEFI loaders |
 | `kernel/core/` | CPU, interrupts, memory, tasks, processes, syscalls and IPC |
 | `kernel/services/` | Service orchestration, console, storage, applications, device manager |
@@ -55,6 +85,33 @@ Userspace programs use ELF loading, a shared/versioned system-call ABI and the s
 | `tools/`, `tests/`, `scripts/`, `ports/` | QA, SDK, utilities, external ports and packaging |
 
 **Do not use the historical** `src/desktop.c`, `src/kernel.c`, `common/vfs.c` or `volatilis cli/src/install.c` paths for new source instructions. Earlier documentation described an older layout.
+=======
+| `src/kernel/`, `src/include/vos/` | Kernel internals and public ABI |
+| `src/boot/`, `boot/` | Boot code, firmware configuration and GRUB menus |
+| `src/drivers/` | Storage, display, input, audio and network devices |
+| `src/filesystem/`, `src/networking/` | Filesystems, block I/O and network protocols |
+| `src/graphics/`, `src/libraries/` | Rendering, fonts, codecs and shared libraries |
+| `src/userspace/`, `src/vscript/` | Programs, libc, VScript compiler and interpreter |
+| `src/installer/` | Installer frontends, disk layout and shared installation code |
+| `packages/` | Source-package manifests, VDE components and applications |
+| `config/build/` | Build policy, architecture targets and ISO edition manifest |
+| `tools/`, `tests/`, `scripts/`, `ports/` | QA, SDK, utilities, external ports and packaging |
+
+### VDE and packages
+
+Modern-Native is the default desktop. Retro-Lite is selectable and shares
+Modern-Native's window manager and driver stack. From the console,
+`vde list` lists both, `vde switch retro` changes the live session, and
+`vde set-default retro` stores the next startup choice. Use `classic` for
+Modern-Native. The integrated desktop shells still run in the kernel. Native
+ring-3 desktop components have separate source-package manifests.
+
+VPK tracks installed packages and dependencies. Offline build profiles stage
+architecture-compatible packages and their local index before making a disc.
+Source-package manifests also describe target ABI, dependencies and runtime
+paths. Integrated facilities, including the boot kernel and its built-in
+drivers, ship with the relevant architecture image.
+>>>>>>> eebed5bcbe9c3a2d58ef2702c91b9db6ed9d118a
 
 ## Subsystem notes
 
