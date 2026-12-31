@@ -4,8 +4,8 @@ Nothing here is zipped. The four biggest files are stored with Git LFS, so downl
 
 | Download | What it is | Size |
 | --- | --- | --- |
-| [VolatilisOS-master.iso](VolatilisOS-master.iso) | **One PC disc with both.** Starts the 64-bit desktop (BIOS or UEFI) and has a 32-bit menu to try, install or recover | 711 MiB |
-| [VolatilisOS-x86_64.iso](VolatilisOS-x86_64.iso) | **64-bit.** Desktop, web browser, native 64-bit apps and installer (BIOS or UEFI). Experimental | 427 MiB |
+| `VolatilisOS-master.iso` (not currently available) | **One PC disc with both.** Starts the 64-bit desktop (BIOS or UEFI) and has a 32-bit menu to try, install or recover | 711 MiB |
+| `VolatilisOS-x86_64.iso` (not currently available) | **64-bit.** Desktop, web browser, native 64-bit apps and installer (BIOS or UEFI). Experimental | 427 MiB |
 | [VolatilisOS-i386.iso](VolatilisOS-i386.iso) | **32-bit.** Try the desktop or command line, or install to disk (legacy BIOS) | 295 MiB |
 | [VolatilisOS-i386-gui.iso](VolatilisOS-i386-gui.iso) | 32-bit desktop only, standalone rescue disc (legacy BIOS) | 113 MiB |
 | [VolatilisOS-i386-cli.iso](VolatilisOS-i386-cli.iso) | 32-bit command line only, small rescue disc (legacy BIOS) | 27 MiB |
@@ -18,3 +18,5 @@ Nothing here is zipped. The four biggest files are stored with Git LFS, so downl
 Check the files with `sha256sum -c SHA256SUMS` (Linux) or `shasum -a 256 -c SHA256SUMS` (macOS). `BUILD-INFO` names the source commit. Test results and known problems are in [the release notes](../../docs/RELEASE_2026-12-26.md).
 
 None of these images is certified for real hardware. Start in a virtual machine.
+
+**Availability note:** The combined master and native x86-64 ISO files are missing from this directory. The checksum manifest records the intended release; it does not establish current availability.
